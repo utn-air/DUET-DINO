@@ -35,7 +35,7 @@
     <div class="publication-links">
       <span class="link-block"><a class="external-link button is-normal is-rounded is-dark" href="https://arxiv.org/abs/2609.10506" target="_blank" rel="noopener" aria-label="Read the DUET-DINO paper on arXiv in a new tab"><span class="icon" aria-hidden="true"><i class="ai ai-arxiv"></i></span><span>arXiv</span></a></span>
       <span class="link-block"><a class="external-link button is-normal is-rounded is-dark" href="https://github.com/nisarganc/DUET-DINO" target="_blank" rel="noopener" aria-label="View the DUET-DINO code on GitHub in a new tab"><span class="icon" aria-hidden="true"><i class="fab fa-github"></i></span><span>Code</span></a></span>
-      <span class="link-block"><a class="external-link button is-normal is-rounded is-dark" href="https://utn-air.github.io/DUET-DINO/" aria-label="DUET-DINO project page; checkpoints coming soon"><span class="icon" aria-hidden="true"><img class="huggingface-icon" src="static/images/hugging-face.svg" alt=""></span><span>Checkpoints</span><span class="tbd">TBD</span></a></span>
+      <span class="link-block"><a class="external-link button is-normal is-rounded is-dark" href="https://huggingface.co/UTN-AIR/DUET-DINO" target="_blank" rel="noopener" aria-label="View DUET-DINO checkpoints on Hugging Face in a new tab"><span class="icon" aria-hidden="true"><img class="huggingface-icon" src="static/images/hugging-face.svg" alt=""></span><span>Checkpoints</span></a></span>
     </div>
     <div class="teaser-carousel" role="region" aria-roledescription="carousel" aria-label="DUET-DINO reach, angled-reach, and grasp-and-lift demonstrations">
       <div class="teaser-carousel-row">
@@ -63,13 +63,13 @@
     </div>
     <p class="teaser-summary">DUET-DINO enables fine-grained robot control through full 7-DoF end-effector action planning.</p>
   </section>
-  <section class="section abstract-section" id="abstract"><div class="container reading-width"><h2>Abstract</h2><p>Action-conditioned latent world models predict future visual representations, enabling zero-shot goal-conditioned robot planning and control. However, their predictions for fine-grained spatial and rotational actions are unreliable for full 7-DoF end-effector control. To address this gap, we introduce DUET-DINO, a simultaneous cross-view latent world model that jointly learns action-conditioned predictions from static side- and wrist-camera observations through cross-view conditioning. By exploiting complementary global scene and gripper-centric information, DUET-DINO enables latent planning over the full 7-DoF action space. Across spatially diverse reach, orientation-intensive angled-reach, and multi-goal grasp-and-lift tasks, DUET-DINO consistently outperforms single-view and independent dual-view baselines, achieving 92% success on reach, 72.5% on angled-reach, and 60.0% on lift tasks. DUET-DINO is trained from scratch on DROID and RoboArena datasets and generalizes robustly under visual distribution shifts. We further show that while V-JEPA 2 wrist-view predictions underestimate visual dynamics induced by fine-grained actions, DINOv3 predictions better capture action-conditioned scene changes, leading to stronger downstream planning.</p></div></section>
+  <section class="section abstract-section" id="abstract"><div class="container reading-width"><h2>Abstract</h2><p>Action-conditioned latent world models predict future visual representations, enabling zero-shot goal-conditioned robot planning and control. However, they struggle to capture dynamics induced by fine-grained spatial and rotational actions, thereby limiting reliable full 7-DoF end-effector control. We introduce DUET-DINO, a simultaneous cross-view latent world model that jointly learns action-conditioned side- and wrist-view dynamics through cross-view conditioning, enabling efficient full action space latent planning. We train DUET-DINO from scratch on DROID and RoboArena datasets. Across spatially diverse, orientation-intensive reach, grasp, and lift tasks in simulation and on hardware, DUET-DINO consistently outperforms single-view and independent dual-view baselines. It also generalizes robustly under visual distribution shifts. We further show that while V-JEPA 2 wrist-view predictions are noisy for fine-grained actions, DINOv3 predictions better capture action-conditioned scene changes along with its side-view, leading to stronger downstream planning. The code and model checkpoints are open-sourced on our project page.</p></div></section>
 
   <section class="section method-section" id="method">
     <div class="container">
       <article class="method-part">
         <h2>Architecture and Training of DUET-DINO</h2>
-        <figure class="paper-figure"><img src="static/figures/DUET-DINO.svg" alt="DUET-DINO architecture with side and wrist encoders, cross-attention, and action-conditioned predictors" loading="lazy"></figure>
+        <figure class="paper-figure"><img src="static/figures/DUET-DINO3.svg" alt="DUET-DINO architecture with side and wrist encoders, cross-attention, and action-conditioned predictors" loading="lazy"></figure>
         <p class="figure-description">The pretrained encoder maps side- and wrist-view observations into latent space. Cross-attention blocks condition each view on complementary information from the other view in the latent space. The view-specific predictor heads then predict future latents conditioned on the action and end-effector state. The dual-view prediction loss combines the teacher-forcing loss computed over all one-step predictions in the clip with an autoregressive loss over the K-step rollout predictions.</p>
       </article>
     </div>
@@ -79,8 +79,8 @@
     <div class="container">
       <article class="method-part">
         <h2>Latent Planning in Robot Manipulation</h2>
-        <figure class="paper-figure"><img src="static/figures/LatentPlanning3.svg" alt="Zero-shot latent planning pipeline using side and wrist goal images" loading="lazy"></figure>
-        <p class="figure-description">Overview of the proposed simultaneous cross-view world modeling method, showing predicted dual-view latent rollouts, CEM action planning using predicted and goal latents, and the normalized dual-view planning cost.</p>
+        <figure class="paper-figure"><img src="static/figures/LatentPlanning-single-column.svg" alt="Zero-shot latent planning pipeline using side and wrist goal images" loading="lazy"></figure>
+        <p class="figure-description">DUET-DINO planning pipeline with dual-view latent rollouts and action planning using the zero-action-normalized goal cost.</p>
       </article>
     </div>
   </section>
@@ -449,17 +449,26 @@
       </div>
     </div>
   </section>
+  <section class="section embeddings-section" id="paper-figures" aria-labelledby="paper-figures-title">
+    <div class="container"><div class="results-plots">
+      <h2 id="paper-figures-title">Paper Figures</h2>
+      <figure><img src="static/figures/DUET-DINO-COVER.png" alt="Comparison of DUET-DINO and V-JEPA 2 planning toward a banana" loading="lazy"><figcaption class="figure-description">Comparison of goal-conditioned 7-DoF action planning toward a banana. DUET-DINO progressively moves the end-effector toward the goal, while the V-JEPA 2 predictor fails to approach the target.</figcaption></figure>
+      <figure><img src="static/figures/breakfast_table_reach_tasks.png" alt="Robot home pose and ten target objects on a breakfast table" loading="lazy"><figcaption class="figure-description">Static side-camera view of the robot in its home pose and the ten target objects used in the reach tasks.</figcaption></figure>
+      <figure><img src="static/figures/l1_prediction_error2.svg" alt="Latent prediction error and prediction gain across angled-reach action steps" loading="lazy"><figcaption class="figure-description">Top: Mean and standard deviation of latent L1 prediction error across action steps over 30 runs on yaw, pitch, and roll angled-reach tasks. Bottom: Aggregate prediction gain of DUET-DINO over the corresponding independent dual-view model on the same runs.</figcaption></figure>
+      <figure><img src="static/figures/angled_reach_inf_times2.svg" alt="Success rate and inference time trade-off and per-step inference times across models" loading="lazy"><figcaption class="figure-description">Top: DUET-DINO success rate and inference time for different CEM iterations and action sample counts, each over 10 hardware yaw-angled reach trials. Bottom: Per-step inference time across models over 60 hardware runs with the standard planning configuration.</figcaption></figure>
+    </div></div>
+  </section>
   <section class="section embeddings-section" id="embeddings-analysis" aria-labelledby="embeddings-analysis-title">
     <div class="container">
       <div class="results-plots">
         <h2 id="embeddings-analysis-title">Embeddings Analysis</h2>
         <figure class="latent-changes-figure">
-          <img src="static/figures/LatentChanges.svg" alt="Side- and wrist-view latent changes comparing encoders, DINOv3 predictors, and V-JEPA 2 predictors across episode transitions" loading="lazy" width="692" height="405">
-          <figcaption class="figure-description">Mean latent changes between successive frames captured by frozen encoders, DINOv3 action-conditioned predictors, and V-JEPA 2 action-conditioned predictors over 30 runs of an angled-reach task, showing weaker modeling of fine-grained action-conditioned dynamics by the V-JEPA 2 wrist predictor.</figcaption>
+          <img src="static/figures/LatentChanges.svg" alt="Side- and wrist-view latent changes comparing encoders, DINOv3 predictors, and V-JEPA 2 predictors across episode transitions" loading="lazy">
+          <figcaption class="figure-description">Mean latent changes captured by frozen encoders and their corresponding DUET predictors over 30 trials on an angled-reach rollout.</figcaption>
         </figure>
         <figure>
-          <img src="static/figures/QualitativeResults.svg" alt="DINOv3 and V-JEPA 2 qualitative patch correspondences across observed frames, encoder features, and predicted features" loading="lazy" width="726" height="314">
-          <figcaption class="figure-description">Patch-wise latent distances for DINOv3 and V-JEPA 2 feature maps. Lower <em>l</em><sub>1</sub> distances indicate greater similarity to the selected reference patch. Frames at <em>t</em> and <em>t</em> + 1 are shown after resizing to the respective encoder inputs. Feature maps are visualized at 14 &times; 14 for DINOv3 and 16 &times; 16 for V-JEPA 2. DINOv3 produces 196 patches of 1280 dimensions, whereas V-JEPA 2 produces 256 patches of 1408 dimensions. DINOv3 embeddings show coherent correspondences over semantically related object regions, and its AC-predictor closely preserves the encoded t+1 pattern. In contrast, V-JEPA 2 embedding exhibits noisier correspondences, with predicted low-distance regions also appearing in semantically unrelated areas.</figcaption>
+          <img src="static/figures/QualitativeResults.svg" alt="DINOv3 and V-JEPA 2 qualitative patch correspondences across observed frames, encoder features, and predicted features" loading="lazy">
+          <figcaption class="figure-description">Patch-wise latent distances in the feature maps of DINOv3 and V-JEPA 2 encoders and their corresponding DUET predictors. Frames and feature maps are shown at each encoder’s native image and patch resolutions. DINOv3 produces 196 patches of 1280 dimensions each; V-JEPA 2 produces 256 patches of 1408 dimensions each.</figcaption>
         </figure>
       </div>
     </div>
