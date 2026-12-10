@@ -13,38 +13,8 @@
   },
   {
     "source_archive": "DUET_DINO__RAL.zip",
-    "source_member": "figures/l1_prediction_error2.pdf",
-    "web_asset": "static/figures/l1_prediction_error2.svg",
-    "processing": "First PDF page converted to SVG with text outlined."
-  },
-  {
-    "source_archive": "DUET_DINO__RAL.zip",
-    "source_member": "figures/angled_reach_inf_times2.pdf",
-    "web_asset": "static/figures/angled_reach_inf_times2.svg",
-    "processing": "First PDF page converted to SVG with text outlined."
-  },
-  {
-    "source_archive": "DUET_DINO__RAL.zip",
-    "source_member": "figures/LatentChanges.pdf",
-    "web_asset": "static/figures/LatentChanges.svg",
-    "processing": "First PDF page converted to SVG with text outlined."
-  },
-  {
-    "source_archive": "DUET_DINO__RAL.zip",
     "source_member": "figures/QualitativeResults.pdf",
     "web_asset": "static/figures/QualitativeResults.svg",
     "processing": "First PDF page converted to SVG with text outlined."
-  },
-  {
-    "source_archive": "DUET_DINO__RAL.zip",
-    "source_member": "figures/DUET-DINO-COVER.png",
-    "web_asset": "static/figures/DUET-DINO-COVER.png",
-    "processing": "Original PNG."
-  },
-  {
-    "source_archive": "DUET_DINO__RAL.zip",
-    "source_member": "figures/breakfast_table_reach_tasks.png",
-    "web_asset": "static/figures/breakfast_table_reach_tasks.png",
-    "processing": "Original PNG."
   }
 ]

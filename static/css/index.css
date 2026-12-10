@@ -161,6 +161,7 @@ a.button.is-dark:active { background: #125384; }
 .method-part > p { text-align: justify; }
 .paper-figure { margin-top: 26px; }
 .paper-figure img { width: 100%; height: auto; }
+.overview-section .paper-figure { max-width: 500px; margin-inline: auto; }
 .paper-figure img[src="static/figures/DUET-DINO3.svg"] { width: 90%; margin-inline: auto; }
 .figure-description {
   max-width: 900px;
@@ -261,4 +262,9 @@ footer p { font-size: 12px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   .button.is-dark, .result-tab, .bibtex-copy, .video-playback-control { transition: none; }
   a.button.is-dark:hover, .result-tab:hover, .bibtex-copy:hover { transform: none; }
+}
+
+.latent-changes-figure img { transform: translateX(-18px); }
+@media (max-width: 820px) {
+  .latent-changes-figure img { transform: none; }
 }
