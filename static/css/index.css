@@ -161,7 +161,7 @@ a.button.is-dark:active { background: #125384; }
 .method-part > p { text-align: justify; }
 .paper-figure { margin-top: 26px; }
 .paper-figure img { width: 100%; height: auto; }
-.overview-section .paper-figure { max-width: 500px; margin-inline: auto; }
+.overview-section .paper-figure { width: min(100%, 380px); margin-inline: auto; }
 .paper-figure img[src="static/figures/DUET-DINO3.svg"] { width: 90%; margin-inline: auto; }
 .figure-description {
   max-width: 900px;
